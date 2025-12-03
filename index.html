@@ -1,0 +1,1670 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Биология 10 класс | Обмен веществ и энергетика клетки</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Raleway:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        /* Основные стили */
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #1a252f;
+            --green: #27ae60;
+            --transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            --shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            --radius: 12px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: 'Raleway', sans-serif;
+            color: var(--primary);
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            line-height: 1.8;
+        }
+
+        h1, h2, h3, h4, .logo {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            color: var(--dark);
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Навигация */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 5px 30px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            color: var(--accent);
+            font-size: 2rem;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--primary);
+            font-weight: 600;
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(52, 152, 219, 0.1), transparent);
+            transition: 0.6s;
+        }
+
+        .nav-link:hover::before {
+            left: 100%;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--secondary);
+            background: rgba(52, 152, 219, 0.05);
+        }
+
+        .mobile-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--primary);
+        }
+
+        /* Мобильная навигация (только для телефонов) */
+        .mobile-bottom-nav {
+            display: none;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            z-index: 1001;
+            box-shadow: 0 -5px 30px rgba(0, 0, 0, 0.1);
+            padding: 0.5rem 0;
+        }
+
+        .mobile-nav-buttons {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .mobile-nav-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 0.5rem;
+            border: none;
+            background: transparent;
+            color: var(--primary);
+            font-size: 0.8rem;
+            cursor: pointer;
+            transition: var(--transition);
+            border-radius: 10px;
+            flex: 1;
+            min-width: 0;
+            max-width: 80px;
+        }
+
+        .mobile-nav-btn i {
+            font-size: 1.2rem;
+            margin-bottom: 0.3rem;
+            transition: var(--transition);
+        }
+
+        .mobile-nav-btn:hover {
+            color: var(--secondary);
+            background: rgba(52, 152, 219, 0.05);
+        }
+
+        .mobile-nav-btn.active {
+            color: var(--secondary);
+            background: rgba(52, 152, 219, 0.1);
+            transform: translateY(-5px);
+        }
+
+        .mobile-nav-btn.active i {
+            color: var(--accent);
+            transform: scale(1.2);
+        }
+
+        .mobile-nav-btn span {
+            font-size: 0.7rem;
+            font-weight: 600;
+            text-align: center;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            width: 100%;
+        }
+
+        /* Основной контент */
+        .main-content {
+            padding-top: 100px;
+            position: relative;
+        }
+
+        /* Для мобильных - добавляем отступ снизу для кнопок навигации */
+        @media (max-width: 768px) {
+            .main-content {
+                padding-bottom: 70px;
+            }
+        }
+
+        /* Страницы */
+        .page {
+            min-height: 100vh;
+            padding: 120px 0 60px;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            display: none;
+        }
+
+        .page.active {
+            opacity: 1;
+            transform: translateY(0);
+            display: block;
+            position: relative;
+        }
+
+        /* Заголовки страниц */
+        .page-header {
+            text-align: center;
+            margin-bottom: 4rem;
+            position: relative;
+        }
+
+        .page-title {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            display: inline-block;
+            position: relative;
+        }
+
+        .page-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 2px;
+        }
+
+        .page-subtitle {
+            font-size: 1.3rem;
+            color: #666;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Карточки */
+        .card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 2.5rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+            transition: var(--transition);
+            border-left: 5px solid var(--secondary);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--secondary), var(--accent));
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Кликабельные сноски */
+        .footnote {
+            color: var(--secondary);
+            text-decoration: underline;
+            cursor: pointer;
+            font-weight: 600;
+            position: relative;
+            transition: var(--transition);
+            padding: 0 2px;
+        }
+
+        .footnote:hover {
+            color: var(--accent);
+            background: rgba(52, 152, 219, 0.1);
+            border-radius: 3px;
+        }
+
+        /* Схемы и изображения */
+        .diagram-container {
+            background: white;
+            border-radius: var(--radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            margin: 3rem 0;
+            text-align: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .diagram-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--green), var(--secondary));
+        }
+
+        .diagram-img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: transform 0.6s ease;
+            cursor: pointer;
+        }
+
+        .diagram-img:hover {
+            transform: scale(1.02);
+        }
+
+        .diagram-caption {
+            margin-top: 1.5rem;
+            font-style: italic;
+            color: #666;
+            font-size: 1.1rem;
+        }
+
+        /* Факты */
+        .facts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .fact-card {
+            background: linear-gradient(135deg, #fff 0%, #f8f9fa 100%);
+            border-radius: var(--radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .fact-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--accent), var(--secondary));
+        }
+
+        .fact-card:hover {
+            transform: translateY(-5px) rotate(1deg);
+        }
+
+        .fact-icon {
+            font-size: 2.5rem;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        /* Параграфы */
+        .paragraph-section {
+            margin-bottom: 4rem;
+        }
+
+        .paragraph-title {
+            font-size: 2.2rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--light);
+            position: relative;
+        }
+
+        .paragraph-title::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100px;
+            height: 2px;
+            background: var(--accent);
+        }
+
+        /* Галерея изображений */
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .gallery-item {
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            cursor: pointer;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.6s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-10px);
+        }
+
+        .gallery-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 1rem;
+            transform: translateY(100%);
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover .gallery-caption {
+            transform: translateY(0);
+        }
+
+        /* Сравнительная таблица */
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 2rem 0;
+            box-shadow: var(--shadow);
+            border-radius: var(--radius);
+            overflow: hidden;
+        }
+
+        .comparison-table th {
+            background: linear-gradient(135deg, var(--primary), var(--dark));
+            color: white;
+            padding: 1.5rem;
+            text-align: left;
+            font-size: 1.1rem;
+        }
+
+        .comparison-table td {
+            padding: 1.2rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .comparison-table tr:nth-child(even) {
+            background: rgba(52, 152, 219, 0.05);
+        }
+
+        .comparison-table tr:hover {
+            background: rgba(52, 152, 219, 0.1);
+        }
+
+        /* Формулы */
+        .formula-box {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 2rem;
+            border-radius: var(--radius);
+            margin: 2rem 0;
+            border-left: 5px solid var(--green);
+            font-family: 'Times New Roman', serif;
+            font-size: 1.2rem;
+            text-align: center;
+        }
+
+        /* Кнопки */
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            color: white;
+            box-shadow: 0 5px 20px rgba(52, 152, 219, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(52, 152, 219, 0.4);
+        }
+
+        /* Футер */
+        footer {
+            background: linear-gradient(135deg, var(--dark), var(--primary));
+            color: white;
+            padding: 4rem 0 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            color: white;
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .footer-section h3::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background: var(--accent);
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-section a {
+            color: #ddd;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-section a:hover {
+            color: var(--accent);
+            padding-left: 5px;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        /* Анимации */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        .animated {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        /* Плавный скролл */
+        .smooth-appear {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .smooth-appear.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Модальные окна */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.95);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-content {
+            max-width: 90%;
+            max-height: 90%;
+            border-radius: 10px;
+            box-shadow: 0 0 40px rgba(255, 255, 255, 0.1);
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+        }
+
+        .modal.active .modal-content {
+            transform: scale(1);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            color: white;
+            font-size: 40px;
+            cursor: pointer;
+            z-index: 2001;
+            transition: color 0.3s ease;
+        }
+
+        .modal-close:hover {
+            color: var(--accent);
+        }
+
+        .modal-caption {
+            position: absolute;
+            bottom: 20px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            color: white;
+            font-size: 1.2rem;
+            padding: 10px;
+            background: rgba(0, 0, 0, 0.7);
+        }
+
+        /* Модальное окно для сносок */
+        .footnote-modal {
+            background: rgba(0, 0, 0, 0.8);
+        }
+
+        .footnote-content {
+            max-width: 600px;
+            max-height: 80%;
+            background: white;
+            border-radius: var(--radius);
+            padding: 2.5rem;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            transform: translateY(30px);
+            transition: transform 0.4s ease;
+            position: relative;
+            overflow-y: auto;
+        }
+
+        .modal.active .footnote-content {
+            transform: translateY(0);
+        }
+
+        .footnote-title {
+            color: var(--primary);
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            border-bottom: 2px solid var(--secondary);
+            padding-bottom: 0.5rem;
+        }
+
+        .footnote-text {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .footnote-example {
+            background: var(--light);
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+            border-left: 4px solid var(--secondary);
+            font-style: italic;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 1024px) {
+            .page-title {
+                font-size: 2.8rem;
+            }
+            
+            .gallery {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            /* Показываем мобильную навигацию только на телефонах */
+            .mobile-bottom-nav {
+                display: block;
+            }
+            
+            .nav-menu {
+                position: fixed;
+                top: 80px;
+                left: 0;
+                right: 0;
+                background: white;
+                flex-direction: column;
+                align-items: center;
+                padding: 2rem;
+                box-shadow: var(--shadow);
+                transform: translateY(-100%);
+                opacity: 0;
+                transition: var(--transition);
+            }
+
+            .nav-menu.active {
+                transform: translateY(0);
+                opacity: 1;
+            }
+
+            .mobile-toggle {
+                display: block;
+            }
+
+            .page-title {
+                font-size: 2.2rem;
+            }
+
+            .card {
+                padding: 1.5rem;
+            }
+            
+            .comparison-table {
+                display: block;
+                overflow-x: auto;
+            }
+            
+            .modal-content {
+                max-width: 95%;
+                max-height: 95%;
+            }
+            
+            .modal-close {
+                top: 10px;
+                right: 20px;
+                font-size: 30px;
+            }
+            
+            .footnote-content {
+                max-width: 90%;
+                padding: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .page-title {
+                font-size: 1.8rem;
+            }
+
+            .nav-container {
+                padding: 1rem;
+            }
+
+            .facts-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .gallery {
+                grid-template-columns: 1fr;
+            }
+            
+            .page-subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .modal-caption {
+                font-size: 1rem;
+                padding: 5px;
+            }
+            
+            .footnote-content {
+                max-width: 95%;
+                padding: 1rem;
+            }
+            
+            .footnote-title {
+                font-size: 1.5rem;
+            }
+            
+            /* Уменьшаем кнопки на очень маленьких экранах */
+            .mobile-nav-btn span {
+                font-size: 0.65rem;
+            }
+            
+            .mobile-nav-btn i {
+                font-size: 1rem;
+            }
+        }
+        
+        @media (min-width: 769px) {
+            /* На компьютерах скрываем мобильную навигацию */
+            .mobile-bottom-nav {
+                display: none !important;
+            }
+        }
+        
+        @media (max-width: 320px) {
+            .container {
+                padding: 0 10px;
+            }
+            
+            .page {
+                padding: 100px 0 40px;
+            }
+            
+            .card {
+                padding: 1rem;
+            }
+            
+            /* Еще меньше кнопки на самых маленьких экранах */
+            .mobile-nav-btn {
+                padding: 0.3rem;
+                max-width: 60px;
+            }
+            
+            .mobile-nav-btn span {
+                font-size: 0.6rem;
+            }
+            
+            .mobile-nav-btn i {
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Модальное окно для изображений -->
+    <div class="modal" id="imageModal">
+        <div class="modal-close" id="modalClose">&times;</div>
+        <img src="" alt="" class="modal-content" id="modalImage">
+        <div class="modal-caption" id="modalCaption"></div>
+    </div>
+
+    <!-- Модальное окно для сносок -->
+    <div class="modal footnote-modal" id="footnoteModal">
+        <div class="modal-close" id="footnoteModalClose">&times;</div>
+        <div class="footnote-content" id="footnoteModalContent">
+            <h3 class="footnote-title" id="footnoteTitle"></h3>
+            <div class="footnote-text" id="footnoteText"></div>
+            <div class="footnote-example" id="footnoteExample"></div>
+        </div>
+    </div>
+
+    <!-- Навигация -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo" id="mainLogo">
+                <i class="fas fa-dna"></i>
+                <span>Биология 10 класс</span>
+            </a>
+            <ul class="nav-menu">
+                <li><a href="#page1" class="nav-link active">Обмен веществ</a></li>
+                <li><a href="#page2" class="nav-link">Превращение энергии</a></li>
+                <li><a href="#page3" class="nav-link">Органеллы клетки</a></li>
+                <li><a href="#page4" class="nav-link">Митохондрии и пластиды</a></li>
+                <li><a href="#page5" class="nav-link">Клеточное строение</a></li>
+            </ul>
+            <div class="mobile-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Мобильная навигация (только для телефонов) -->
+    <div class="mobile-bottom-nav">
+        <div class="mobile-nav-buttons">
+            <button class="mobile-nav-btn active" data-target="#page1">
+                <i class="fas fa-exchange-alt"></i>
+                <span>Обмен веществ</span>
+            </button>
+            <button class="mobile-nav-btn" data-target="#page2">
+                <i class="fas fa-bolt"></i>
+                <span>Энергия</span>
+            </button>
+            <button class="mobile-nav-btn" data-target="#page3">
+                <i class="fas fa-microscope"></i>
+                <span>Органеллы</span>
+            </button>
+            <button class="mobile-nav-btn" data-target="#page4">
+                <i class="fas fa-battery-full"></i>
+                <span>Митохондрии</span>
+            </button>
+            <button class="mobile-nav-btn" data-target="#page5">
+                <i class="fas fa-cell"></i>
+                <span>Клетки</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Основной контент -->
+    <div class="main-content container">
+        <!-- Страница 1: Обмен веществ -->
+        <section id="page1" class="page active">
+            <div class="page-header">
+                <h1 class="page-title">Обмен веществ</h1>
+                <p class="page-subtitle">Параграф 26. Метаболизм и энергетический обмен в живых организмах</p>
+            </div>
+
+            <div class="card animated">
+                <h2>Что такое метаболизм?</h2>
+                <p>Метаболизм — это совокупность всех химических реакций, протекающих в живом организме для поддержания жизни. Эти реакции позволяют организмам расти и размножаться, сохранять свои структуры и реагировать на воздействия окружающей среды.</p>
+                
+                <div class="formula-box">
+                    Метаболизм = Анаболизм (синтез) + Катаболизм (распад)
+                </div>
+            </div>
+
+            <div class="diagram-container">
+                <h3>Схема метаболизма в клетке</h3>
+                <img src="https://skrinshoter.ru/s/031225/xDRbQ5rn.jpg?download=1&name=Скриншот-03-12-2025%2014:52:45.jpg" alt="Схема метаболизма" class="diagram-img" data-caption="Рис. 1. Схематическое изображение метаболических путей в клетке">
+                <p class="diagram-caption">Рис. 1. Схематическое изображение метаболических путей в клетке</p>
+            </div>
+
+            <div class="card">
+                <h3>Интересные факты о метаболизме</h3>
+                <div class="facts-grid">
+                    <div class="fact-card">
+                        <div class="fact-icon">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <h4>Энергия жизни</h4>
+                        <p>За сутки человек синтезирует количество <span class="footnote" data-term="АТФ">АТФ</span>, примерно равное его собственному весу!</p>
+                    </div>
+                    <div class="fact-card">
+                        <div class="fact-icon">
+                            <i class="fas fa-temperature-high"></i>
+                        </div>
+                        <h4>Тепловая машина</h4>
+                        <p>60-70% энергии, высвобождаемой в процессе метаболизма, рассеивается в виде тепла.</p>
+                    </div>
+                    <div class="fact-card">
+                        <div class="fact-icon">
+                            <i class="fas fa-running"></i>
+                        </div>
+                        <h4>Базальный метаболизм</h4>
+                        <p>Даже в состоянии покоя организм тратит энергию на поддержание основных функций.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>Основные понятия</h3>
+                <div class="comparison-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Термин</th>
+                                <th>Определение</th>
+                                <th>Примеры</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="footnote" data-term="Анаболизм">Анаболизм</span></td>
+                                <td>Процессы синтеза сложных веществ из простых с затратой энергии</td>
+                                <td>Фотосинтез, биосинтез белка</td>
+                            </tr>
+                            <tr>
+                                <td><span class="footnote" data-term="Катаболизм">Катаболизм</span></td>
+                                <td>Процессы распада сложных веществ до простых с выделением энергии</td>
+                                <td>Дыхание, гликолиз</td>
+                            </tr>
+                            <tr>
+                                <td><span class="footnote" data-term="АТФ">АТФ</span></td>
+                                <td>Универсальный источник энергии в клетках</td>
+                                <td>Аденозинтрифосфат</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Страница 2: Превращение энергии -->
+        <section id="page2" class="page">
+            <div class="page-header">
+                <h1 class="page-title">Превращение энергии в клетке</h1>
+                <p class="page-subtitle">Энергетический обмен и процессы окисления в живых системах</p>
+            </div>
+
+            <div class="card animated">
+                <h2>Энергетический обмен (катаболизм)</h2>
+                <p>Это процесс расщепления органических веществ, сопровождающийся выделением энергии, которая запасается в молекулах <span class="footnote" data-term="АТФ">АТФ</span>. Совокупность биохимических реакций разложения сложных веществ на более простые получила название энергетического обмена.</p>
+            </div>
+
+            <div class="diagram-container">
+                <h3>Процессы превращения энергии</h3>
+                <img src="https://skrinshoter.ru/s/031225/pVWYwf0X.jpg?download=1&name=Скриншот-03-12-2025%2014:59:21.jpg" alt="Анаэробы и Аэробы" class="diagram-img" data-caption="Рис. 2. Анаэробы и Аэробы">
+                <p class="diagram-caption">Рис. 2. Анаэробы и Аэробы</p>
+            </div>
+
+            <div class="card">
+                <h3><span class="footnote" data-term="АТФ">АТФ</span> - универсальный энергоноситель</h3>
+                <p><span class="footnote" data-term="АТФ">АТФ</span> (аденозинтрифосфат) является универсальным источником энергии во всех клетках. Это вещество синтезируется в результате реакции фосфорилирования:</p>
+                
+                <div class="formula-box">
+                    АДФ + Н₃РО₄ + 40 кДж = АТФ + Н₂O
+                </div>
+                
+                <p>Эта реакция идёт с поглощением энергии, которая запасается в молекуле <span class="footnote" data-term="АТФ">АТФ</span> в форме макроэргической химической связи.</p>
+            </div>
+
+            <div class="card">
+                <h3><span class="footnote" data-term="Аэробы">Аэробы</span> и <span class="footnote" data-term="Анаэробы">анаэробы</span></h3>
+                <div class="comparison-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Тип организмов</th>
+                                <th>Особенности</th>
+                                <th>Примеры</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><span class="footnote" data-term="Аэробы">Аэробы</span></td>
+                                <td>Нуждаются в кислороде для окисления органических веществ</td>
+                                <td>Большинство животных, растения, грибы</td>
+                            </tr>
+                            <tr>
+                                <td><span class="footnote" data-term="Анаэробы">Анаэробы</span></td>
+                                <td>Не нуждаются в кислороде, для некоторых он ядовит</td>
+                                <td>Многие бактерии, паразитические простейшие</td>
+                            </tr>
+                            <tr>
+                                <td><span class="footnote" data-term="Факультативные анаэробы">Факультативные анаэробы</span></td>
+                                <td>Могут жить как в присутствии, так и в отсутствии кислорода</td>
+                                <td>Дрожжи, некоторые бактерии</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Страница 3: Органеллы клетки -->
+        <section id="page3" class="page">
+            <div class="page-header">
+                <h1 class="page-title">Органеллы клетки</h1>
+                <p class="page-subtitle">Параграф 18. Вакуоли. Комплекс Гольджи. Лизосомы</p>
+            </div>
+
+            <div class="paragraph-section">
+                <div class="card animated">
+                    <h3 class="paragraph-title"><span class="footnote" data-term="Аппарат Гольджи">Аппарат Гольджи</span></h3>
+                    <p><span class="footnote" data-term="Аппарат Гольджи">Аппарат Гольджи</span> — это органелла, построенная из плоских полых мембранных структур, называемых цистернами. Они собраны в стопки по 4-6 штук. Внешне <span class="footnote" data-term="Аппарат Гольджи">аппарат Гольджи</span> напоминает стопку тарелок.</p>
+                    <p>Обычно <span class="footnote" data-term="Аппарат Гольджи">аппарат Гольджи</span> располагается вблизи от ядра. Цистерны этой органеллы формируются из мембранных пузырьков, которые отсоединяются от <span class="footnote" data-term="ЭПС">ЭПС</span>. В <span class="footnote" data-term="Аппарат Гольджи">аппарате Гольджи</span> происходит окончательное формирование структуры белков, синтезируемых на рибосомах гранулярного ретикулума.</p>
+                </div>
+
+                <div class="diagram-container">
+                    <img src="https://skrinshoter.ru/s/031225/HU4EKqFu.jpg?download=1&name=Скриншот-03-12-2025%2015:10:39.jpg" alt="Строение аппарата Гольджи" class="diagram-img" data-caption="Рис. 3. Строение аппарата Гольджи">
+                    <p class="diagram-caption">Рис. 3. Строение аппарата Гольджи</p>
+                </div>
+            </div>
+
+            <div class="paragraph-section">
+                <div class="card">
+                    <h3 class="paragraph-title"><span class="footnote" data-term="Лизосомы">Лизосомы</span></h3>
+                    <p><span class="footnote" data-term="Лизосомы">Лизосомы</span> — небольшие внутриклеточные пузырьки, содержащие набор ферментов для внутриклеточного переваривания пищи. В одной <span class="footnote" data-term="Лизосомы">лизосоме</span> диаметром от 0,5 до 2 мкм содержатся десятки и даже сотни ферментов, способных разрушать молекулы белков, жиров, полисахаридов, нуклеиновых кислот.</p>
+                    <p>После того как пузырьки с ферментами сливаются с вакуолями, содержащими пищевые частицы, образуются вторичные <span class="footnote" data-term="Лизосомы">лизосомы</span>, которые переваривают эти частицы и способствуют поглощению пищи.</p>
+                </div>
+
+                <div class="diagram-container">
+                    <img src="https://skrinshoter.ru/s/031225/GcMihhAq.jpg?download=1&name=Скриншот-03-12-2025%2015:15:19.jpg" alt="Функции лизосом в клетке" class="diagram-img" data-caption="Рис. 4. Функции лизосом в клетке">
+                    <p class="diagram-caption">Рис. 4. Функции лизосом в клетке</p>
+                </div>
+            </div>
+
+            <div class="paragraph-section">
+                <div class="card">
+                    <h3 class="paragraph-title"><span class="footnote" data-term="Вакуоли">Вакуоли</span> и единство мембранных структур</h3>
+                    <p><span class="footnote" data-term="Вакуоли">Вакуоли</span> — это ограниченные мембраной полости, содержащие растворы самых различных веществ, необходимых клеткам в их жизнедеятельности. Самые крупные немногочисленные <span class="footnote" data-term="Вакуоли">вакуоли</span> наблюдаются в растительных клетках, в которых они могут занимать до 90% объёма.</p>
+                    <p>Единство мембранных структур клетки: <span class="footnote" data-term="ЭПС">ЭПС</span>, <span class="footnote" data-term="Аппарат Гольджи">аппарат Гольджи</span>, <span class="footnote" data-term="Лизосомы">лизосомы</span> и <span class="footnote" data-term="Вакуоли">вакуоли</span> построены из фосфолипидных мембран и тесно связаны с выполняемыми в клетке функциями. Можно считать, что эти органеллы входят в единую систему.</p>
+                </div>
+
+                <div class="gallery">
+                    <div class="gallery-item">
+                        <img src="https://skrinshoter.ru/s/031225/DKZu4iZN.jpg?download=1&name=Скриншот-03-12-2025%2015:18:25.jpg" alt="Строение растительной вакуоли" data-caption="Рис. 5. Строение растительной вакуоли">
+                        <div class="gallery-caption">Рис. 5. Строение растительной вакуоли</div>
+                    </div>
+                    <div class="gallery-item">
+                        <img src="https://skrinshoter.ru/s/031225/GcMihhAq.jpg?download=1&name=Скриншот-03-12-2025%2015:15:19.jpg" alt="Единство мембранных структур клетки" data-caption="Рис. 6. Единство мембранных структур клетки">
+                        <div class="gallery-caption">Рис. 6. Единство мембранных структур клетки</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Страница 4: Митохондрии и пластиды -->
+        <section id="page4" class="page">
+            <div class="page-header">
+                <h1 class="page-title">Митохондрии и пластиды</h1>
+                <p class="page-subtitle">Параграф 19. Органеллы движения. Клеточные включения</p>
+            </div>
+
+            <div class="paragraph-section">
+                <div class="card animated">
+                    <h3 class="paragraph-title"><span class="footnote" data-term="Митохондрии">Митохондрии</span></h3>
+                    <p><span class="footnote" data-term="Митохондрии">Митохондрии</span> — это небольшие (1-7 мкм) округлые или вытянутые тела. В клетках <span class="footnote" data-term="Эукариоты">эукариотов</span> их может быть от нескольких десятков до нескольких сотен. Чем больше энергии расходует какая-либо клетка, тем больше в ней <span class="footnote" data-term="Митохондрии">митохондрий</span>.</p>
+                    <p>Каждая <span class="footnote" data-term="Митохондрии">митохондрия</span> образована двумя мембранами: внутренней и наружной. Наружная мембрана <span class="footnote" data-term="Митохондрии">митохондрий</span> — гладкая, а внутренняя образует множество складок и перегородок, которые называют кристами.</p>
+                </div>
+
+                <div class="diagram-container">
+                    <img src="https://skrinshoter.ru/s/031225/a4SWPp7X.jpg?download=1&name=Скриншот-03-12-2025%2015:24:34.jpg" alt="Строение митохондрии" class="diagram-img" data-caption="Рис. 7. Строение митохондрии">
+                    <p class="diagram-caption">Рис. 7. Строение митохондрии</p>
+                </div>
+            </div>
+
+            <div class="paragraph-section">
+                <div class="card">
+                    <h3 class="paragraph-title"><span class="footnote" data-term="Пластиды">Пластиды</span></h3>
+                    <p><span class="footnote" data-term="Пластиды">Пластиды</span> — это органеллы растительных клеток, чаще всего имеющие округлую или вытянутую форму. Различают три вида <span class="footnote" data-term="Пластиды">пластид</span>: хлоропласты, хромопласты и лейкопласты.</p>
+                    <p>Хлоропласты, как и <span class="footnote" data-term="Митохондрии">митохондрии</span>, окружены двумя мембранами: наружной гладкой и внутренней, образующей множественные плоские цистерны, которые складываются в стопки.</p>
+                </div>
+
+                <div class="diagram-container">
+                    <img src="https://skrinshoter.ru/s/031225/g5xW9ghm.jpg?download=1&name=Скриншот-03-12-2025%2015:30:30.jpg" alt="Строение пластиды" class="diagram-img" data-caption="Рис. 8. Строение пластиды">
+                    <p class="diagram-caption">Рис. 8. Строение пластиды</p>
+                </div>
+            </div>
+
+            <div class="paragraph-section">
+                <div class="card">
+                    <h3 class="paragraph-title">Органеллы движения</h3>
+                    <p>Органеллы движения — это реснички и жгутики. Основания как ресничек, так и жгутиков имеет базальное тельце, которое формируется при помощи центриоли, а затем подходит к клеточной мембране и выращивает микротрубочки, формирующие вместе с мембраной жгутик или ресничку.</p>
+                </div>
+
+                <div class="diagram-container">
+                    <img src="https://skrinshoter.ru/s/031225/wiDWqZzx.jpg?download=1&name=Скриншот-03-12-2025%2015:31:54.jpg" alt="Строение жгутика" class="diagram-img" data-caption="Рис. 9. Строение жгутика">
+                    <p class="diagram-caption">Рис. 9. Строение жгутика</p>
+                </div>
+            </div>
+
+            <div class="paragraph-section">
+                <div class="card">
+                    <h3 class="paragraph-title">Клеточные включения</h3>
+                    <p>Клеточные включения — это непостоянные структурные компоненты клетки, представляющие собой запасные питательные вещества, к ним относят жир, зёрна белка, гранулы гликогена, мелкие вакуоли и т.д.</p>
+                </div>
+
+                <div class="diagram-container">
+                    <img src="https://skrinshoter.ru/s/031225/WSg9Y9Lb.jpg?download=1&name=Скриншот-03-12-2025%2015:33:19.jpg" alt="Клеточные включения" class="diagram-img" data-caption="Рис. 10. Клеточные включения">
+                    <p class="diagram-caption">Рис. 10. Клеточные включения</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Страница 5: Клеточное строение -->
+        <section id="page5" class="page">
+            <div class="page-header">
+                <h1 class="page-title">Клеточное строение</h1>
+                <p class="page-subtitle">Параграф 20. Особенности строения клеток прокариотов и эукариотов</p>
+            </div>
+
+            <div class="card animated">
+                <h3><span class="footnote" data-term="Прокариоты">Прокариоты</span> и <span class="footnote" data-term="Эукариоты">эукариоты</span></h3>
+                <p>Не все клетки, встречающиеся в природе, имеют генетический аппарат, отграниченный от цитоплазмы ядерной оболочкой. К организмам, обладающим именно такими клетками, относят <span class="footnote" data-term="Прокариоты">прокариотов</span>. Ими являются представители двух доменов: археи и бактерии (настоящие бактерии и цианобактерии).</p>
+                <p><span class="footnote" data-term="Прокариоты">Прокариоты</span> — это одноклеточные живые существа, не имеющие ядра и органелл, построенных из мембран.</p>
+                <p><span class="footnote" data-term="Эукариоты">Эукариоты</span> — это живые существа, клетки которых имеют ядро и мембранные органеллы.</p>
+            </div>
+
+            <div class="diagram-container">
+                <img src="https://skrinshoter.ru/s/031225/ARgVDXNt.jpg?download=1&name=Скриншот-03-12-2025%2015:35:59.jpg" alt="Строение прокариотической клетки" class="diagram-img" data-caption="Рис. 11. Строение прокариотической клетки">
+                <p class="diagram-caption">Рис. 11. Строение прокариотической клетки</p>
+            </div>
+
+            <div class="card">
+                <h3>Образование спор у бактерий</h3>
+                <p>Выжить в самых трудных условиях некоторым бактериям помогает способность образовывать споры. Если окружающая обстановка становится угрожающей, например наступила засуха, эти бактерии могут образовывать вокруг своей единственной кольцевой хромосомы особые плотные оболочки, т.е. формировать спору.</p>
+            </div>
+
+            <div class="diagram-container">
+                <img src="https://skrinshoter.ru/s/031225/hSxBcsEn.jpg?download=1&name=Скриншот-03-12-2025%2015:38:03.jpg" alt="Образование спор у бактерий" class="diagram-img" data-caption="Рис. 12. Образование спор у бактерий">
+                <p class="diagram-caption">Рис. 12. Образование спор у бактерий</p>
+            </div>
+
+            <div class="card">
+                <h3>Сравнение <span class="footnote" data-term="Прокариоты">прокариотов</span> и <span class="footnote" data-term="Эукариоты">эукариотов</span></h3>
+                <div class="comparison-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Характеристика</th>
+                                <th>Прокариоты</th>
+                                <th>Эукариоты</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Ядро</td>
+                                <td>Отсутствует</td>
+                                <td>Присутствует</td>
+                            </tr>
+                            <tr>
+                                <td>Мембранные органеллы</td>
+                                <td>Отсутствуют</td>
+                                <td>Присутствуют</td>
+                            </tr>
+                            <tr>
+                                <td>Размер рибосом</td>
+                                <td>70S</td>
+                                <td>80S</td>
+                            </tr>
+                            <tr>
+                                <td>Клеточная стенка</td>
+                                <td>Из муреина</td>
+                                <td>Из целлюлозы или хитина</td>
+                            </tr>
+                            <tr>
+                                <td>Примеры</td>
+                                <td>Бактерии, археи</td>
+                                <td>Растения, животные, грибы</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="diagram-container">
+                <img src="https://skrinshoter.ru/s/031225/eII538tu.jpg?download=1&name=Скриншот-03-12-2025%2015:38:54.jpg" alt="Сравнение прокариотической и эукариотической клеток" class="diagram-img" data-caption="Рис. 13. Сравнение прокариотической и эукариотической клеток">
+                <p class="diagram-caption">Рис. 13. Сравнение прокариотической и эукариотической клеток</p>
+            </div>
+        </section>
+    </div>
+
+    <!-- Футер -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Биология 10 класс</h3>
+                    <p>Интерактивный учебный портал по биологии для учащихся 10 класса. Все материалы соответствуют школьной программе.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Навигация</h3>
+                    <ul>
+                        <li><a href="#page1">Обмен веществ</a></li>
+                        <li><a href="#page2">Превращение энергии</a></li>
+                        <li><a href="#page3">Органеллы клетки</a></li>
+                        <li><a href="#page4">Митохондрии и пластиды</a></li>
+                        <li><a href="#page5">Клеточное строение</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Контакты</h3>
+                    <p>Для обратной связи и предложений:</p>
+                    <p>email: biology10@example.com</p>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Учебный портал по биологии 10 класс. Все права защищены.</p>
+                <p>Материалы предназначены для образовательных целей.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // База данных с информацией о терминах
+        const termsDatabase = {
+            "АТФ": {
+                title: "АТФ (Аденозинтрифосфат)",
+                description: "Универсальный источник энергии во всех живых клетках. Состоит из аденина, рибозы и трёх фосфатных групп. При гидролизе АТФ до АДФ выделяется энергия, используемая клеткой для различных процессов.",
+                example: "АТФ + H₂O → АДФ + H₃PO₄ + энергия (40 кДж/моль)"
+            },
+            "ЭПС": {
+                title: "ЭПС (Эндоплазматическая сеть)",
+                description: "Система мембранных каналов и полостей в цитоплазме клетки. Бывает двух типов: гранулярная (шероховатая) с рибосомами для синтеза белков и агранулярная (гладкая) для синтеза липидов и углеводов.",
+                example: "Гранулярная ЭПС синтезирует белки для экспорта из клетки, а гладкая ЭПС участвует в детоксикации и синтезе липидов."
+            },
+            "Прокариоты": {
+                title: "Прокариоты",
+                description: "Одноклеточные организмы, не имеющие оформленного ядра и мембранных органелл. Их генетический материал представлен кольцевой молекулой ДНК, расположенной в цитоплазме.",
+                example: "К прокариотам относятся бактерии и археи. Например, кишечная палочка (Escherichia coli) и цианобактерии."
+            },
+            "Эукариоты": {
+                title: "Эукариоты",
+                description: "Организмы, клетки которых имеют оформленное ядро, отделённое от цитоплазмы ядерной оболочкой, и различные мембранные органеллы.",
+                example: "К эукариотам относятся растения, животные, грибы и простейшие. Например, амёба, человек, дуб, шампиньон."
+            },
+            "Аэробы": {
+                title: "Аэробы",
+                description: "Организмы, нуждающиеся в кислороде для осуществления энергетического обмена. Используют кислород как конечный акцептор электронов в дыхательной цепи.",
+                example: "Большинство животных, растений и грибов являются аэробами. Например, человек, птицы, деревья, плесневые грибы."
+            },
+            "Анаэробы": {
+                title: "Анаэробы",
+                description: "Организмы, не нуждающиеся в кислороде для жизнедеятельности. Некоторые анаэробы погибают в присутствии кислорода (облигатные анаэробы).",
+                example: "Метанобразующие бактерии, возбудители столбняка и ботулизма. Например, Clostridium tetani (столбнячная палочка)."
+            },
+            "Факультативные анаэробы": {
+                title: "Факультативные анаэробы",
+                description: "Организмы, способные жить как в присутствии кислорода, так и без него. Могут переключаться между аэробным и анаэробным типами обмена.",
+                example: "Дрожжи (Saccharomyces cerevisiae), кишечная палочка (E. coli), некоторые виды стрептококков."
+            },
+            "Митохондрии": {
+                title: "Митохондрии",
+                description: "Энергетические станции клетки, осуществляющие синтез АТФ в процессе клеточного дыхания. Имеют двойную мембрану, собственную ДНК и рибосомы.",
+                example: "В одной клетке печени человека содержится около 1000-2000 митохондрий. Мышцы содержат особенно много митохондрий из-за высоких энергозатрат."
+            },
+            "Пластиды": {
+                title: "Пластиды",
+                description: "Органеллы растительных клеток, отвечающие за фотосинтез, синтез и хранение питательных веществ. Имеют собственный геном и способны к делению.",
+                example: "Хлоропласты (фотосинтез), хромопласты (накопление пигментов), лейкопласты (хранение крахмала, жиров, белков)."
+            },
+            "Лизосомы": {
+                title: "Лизосомы",
+                description: "Мембранные пузырьки, содержащие гидролитические ферменты для внутриклеточного переваривания. Выполняют функции пищеварения, защиты и утилизации.",
+                example: "Лизосомы переваривают захваченные клеткой бактерии, разрушают повреждённые органеллы и участвуют в метаморфозе (например, исчезновение хвоста у головастика)."
+            },
+            "Аппарат Гольджи": {
+                title: "Аппарат Гольджи",
+                description: "Система плоских мембранных цистерн, выполняющая функции сортировки, модификации, упаковки и транспорта синтезированных в клетке веществ.",
+                example: "В аппарате Гольджи происходит формирование лизосом, упаковка секреторных гранул, добавление углеводных компонентов к белкам (гликозилирование)."
+            },
+            "Вакуоли": {
+                title: "Вакуоли",
+                description: "Мембранные полости в цитоплазме клеток, содержащие водный раствор различных веществ. В растительных клетках крупные вакуоли поддерживают тургор.",
+                example: "В клетках растений вакуоли могут занимать до 90% объёма, содержат пигменты (антоцианы), запасные вещества и продукты обмена."
+            },
+            "Анаболизм": {
+                title: "Анаболизм (Пластический обмен)",
+                description: "Совокупность процессов синтеза сложных органических веществ из более простых с затратой энергии АТФ. Включает фотосинтез, биосинтез белков, репликацию ДНК.",
+                example: "Фотосинтез: 6CO₂ + 6H₂O + свет → C₆H₁₂O₆ + 6O₂"
+            },
+            "Катаболизм": {
+                title: "Катаболизм (Энергетический обмен)",
+                description: "Совокупность процессов распада сложных органических веществ до более простых с выделением энергии, которая запасается в виде АТФ.",
+                example: "Аэробное дыхание: C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O + 38 АТФ"
+            }
+        };
+
+        // Функция переключения страниц
+        function switchPage(targetPageId) {
+            // Скрыть все страницы
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Показать целевую страницу
+            document.getElementById(targetPageId).classList.add('active');
+            
+            // Обновить активную ссылку в навигации (для компьютеров)
+            document.querySelectorAll('.nav-link').forEach(navLink => {
+                navLink.classList.remove('active');
+                if (navLink.getAttribute('href') === targetPageId) {
+                    navLink.classList.add('active');
+                }
+            });
+            
+            // Обновить активную кнопку в мобильной навигации
+            document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.getAttribute('data-target') === targetPageId) {
+                    btn.classList.add('active');
+                }
+            });
+            
+            // Плавный скролл к верху страницы
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
+        // Мобильное меню
+        const mobileToggle = document.querySelector('.mobile-toggle');
+        const navMenu = document.querySelector('.nav-menu');
+        
+        mobileToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            mobileToggle.querySelector('i').classList.toggle('fa-bars');
+            mobileToggle.querySelector('i').classList.toggle('fa-times');
+        });
+
+        // Плавная навигация между страницами (для компьютеров)
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Закрыть мобильное меню
+                navMenu.classList.remove('active');
+                mobileToggle.querySelector('i').classList.remove('fa-times');
+                mobileToggle.querySelector('i').classList.add('fa-bars');
+                
+                // Получить целевую страницу
+                const targetPageId = this.getAttribute('href');
+                
+                // Переключить страницу
+                switchPage(targetPageId);
+            });
+        });
+
+        // Мобильная навигация (для телефонов)
+        document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                // Получить целевую страницу
+                const targetPageId = this.getAttribute('data-target');
+                
+                // Переключить страницу
+                switchPage(targetPageId);
+                
+                // Небольшая вибрация для тактильной обратной связи (если поддерживается)
+                if (navigator.vibrate) {
+                    navigator.vibrate(50);
+                }
+            });
+        });
+
+        // Модальное окно для изображений
+        const modal = document.getElementById('imageModal');
+        const modalImage = document.getElementById('modalImage');
+        const modalCaption = document.getElementById('modalCaption');
+        const modalClose = document.getElementById('modalClose');
+        
+        // Открытие модального окна при клике на изображение
+        document.querySelectorAll('.diagram-img, .gallery-item img').forEach(img => {
+            img.addEventListener('click', function() {
+                modalImage.src = this.src;
+                modalCaption.textContent = this.getAttribute('data-caption') || this.alt;
+                modal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            });
+        });
+        
+        // Закрытие модального окна для изображений
+        modalClose.addEventListener('click', () => {
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        });
+        
+        // Закрытие модального окна для изображений при клике на фон
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        });
+        
+        // Закрытие модального окна для изображений клавишей ESC
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && modal.classList.contains('active')) {
+                modal.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        // Модальное окно для сносок
+        const footnoteModal = document.getElementById('footnoteModal');
+        const footnoteTitle = document.getElementById('footnoteTitle');
+        const footnoteText = document.getElementById('footnoteText');
+        const footnoteExample = document.getElementById('footnoteExample');
+        const footnoteModalClose = document.getElementById('footnoteModalClose');
+        
+        // Открытие модального окна для сносок при клике на термин
+        document.addEventListener('click', function(e) {
+            if (e.target.classList.contains('footnote')) {
+                const term = e.target.getAttribute('data-term');
+                const termData = termsDatabase[term];
+                
+                if (termData) {
+                    footnoteTitle.textContent = termData.title;
+                    footnoteText.textContent = termData.description;
+                    footnoteExample.textContent = termData.example;
+                    
+                    footnoteModal.classList.add('active');
+                    document.body.style.overflow = 'hidden';
+                    
+                    // Анимация появления
+                    setTimeout(() => {
+                        document.querySelector('.footnote-content').style.transform = 'translateY(0)';
+                    }, 10);
+                    
+                    // Небольшая вибрация для тактильной обратной связи (если поддерживается)
+                    if (navigator.vibrate) {
+                        navigator.vibrate(30);
+                    }
+                }
+            }
+        });
+        
+        // Закрытие модального окна для сносок
+        footnoteModalClose.addEventListener('click', () => {
+            footnoteModal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        });
+        
+        // Закрытие модального окна для сносок при клике на фон
+        footnoteModal.addEventListener('click', (e) => {
+            if (e.target === footnoteModal) {
+                footnoteModal.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        });
+        
+        // Закрытие модального окна для сносок клавишей ESC
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && footnoteModal.classList.contains('active')) {
+                footnoteModal.classList.remove('active');
+                document.body.style.overflow = 'auto';
+            }
+        });
+
+        // Анимация появления элементов при скролле
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Наблюдаем за всеми элементами с классами
+        document.querySelectorAll('.smooth-appear, .card, .diagram-container').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Плавное появление карточек при загрузке
+        window.addEventListener('load', () => {
+            document.querySelectorAll('.card').forEach((card, index) => {
+                card.style.animationDelay = `${index * 0.1}s`;
+            });
+        });
+
+        // Эффект параллакс для навигации при скролле
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 100) {
+                navbar.style.background = 'rgba(255, 255, 255, 0.98)';
+                navbar.style.boxShadow = '0 10px 40px rgba(0, 0, 0, 0.15)';
+            } else {
+                navbar.style.background = 'rgba(255, 255, 255, 0.95)';
+                navbar.style.boxShadow = '0 5px 30px rgba(0, 0, 0, 0.1)';
+            }
+        });
+
+        // Анимация логотипа при клике
+        document.getElementById('mainLogo').addEventListener('click', function(e) {
+            e.preventDefault();
+            this.style.transform = 'scale(0.9)';
+            setTimeout(() => {
+                this.style.transform = 'scale(1)';
+            }, 300);
+            
+            // Переход на первую страницу
+            switchPage('#page1');
+        });
+
+        // Добавление плавающей анимации для некоторых элементов
+        const floatingElements = document.querySelectorAll('.diagram-img');
+        floatingElements.forEach((element, index) => {
+            element.style.animation = `float 6s ease-in-out ${index * 0.5}s infinite`;
+        });
+
+        // Добавляем hover-эффекты для сносок (только для компьютеров)
+        if (window.innerWidth > 768) {
+            document.querySelectorAll('.footnote').forEach(footnote => {
+                footnote.addEventListener('mouseenter', function() {
+                    this.style.backgroundColor = 'rgba(52, 152, 219, 0.15)';
+                    this.style.boxShadow = '0 0 0 2px rgba(52, 152, 219, 0.2)';
+                });
+                
+                footnote.addEventListener('mouseleave', function() {
+                    this.style.backgroundColor = '';
+                    this.style.boxShadow = '';
+                });
+            });
+        }
+
+        // Адаптация размера кнопок мобильной навигации при изменении размера экрана
+        function adjustMobileNavButtons() {
+            const mobileNavButtons = document.querySelectorAll('.mobile-nav-btn span');
+            if (window.innerWidth < 400) {
+                mobileNavButtons.forEach(span => {
+                    span.style.fontSize = '0.65rem';
+                });
+            } else if (window.innerWidth < 480) {
+                mobileNavButtons.forEach(span => {
+                    span.style.fontSize = '0.7rem';
+                });
+            } else {
+                mobileNavButtons.forEach(span => {
+                    span.style.fontSize = '0.8rem';
+                });
+            }
+        }
+
+        // Вызываем функцию при загрузке и изменении размера окна
+        window.addEventListener('load', adjustMobileNavButtons);
+        window.addEventListener('resize', adjustMobileNavButtons);
+    </script>
+</body>
+</html>
